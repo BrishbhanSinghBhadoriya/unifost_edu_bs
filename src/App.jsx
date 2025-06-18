@@ -41,7 +41,7 @@ import Lpu from "./assets/Pages/Lpu";
 
 // Dashboard Pages
 import Dashboard from "./assets/Pages/Dashboard";
-import MyCourses from "./assets/Pages/MyCourses";
+import MyCourses from "./assets/Pages/Mycourses";
 import Progress from "./assets/Pages/Progress";
 import Settings from "./assets/Pages/Settings";
 
