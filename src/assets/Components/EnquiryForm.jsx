@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { demoAPI } from "../../../axios";
 import { useLocation } from "react-router-dom";
 
 const EnquiryForm = () => {
@@ -39,7 +39,7 @@ const EnquiryForm = () => {
     e.preventDefault();
 
     try {
-      const res = await axios.post("https://mern-backend-production-a933.up.railway.app/enquiry", formData);
+      const res = await demoAPI.bookDemo(formData);
       console.log("✅ Enquiry Submitted:", res.data);
       setSubmitted(true);
       setFormData({
