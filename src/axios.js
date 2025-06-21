@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://mern-backend-production-a933.up.railway.app";
+
 const API = axios.create({
-  baseURL: "https://mern-backend-production-a933.up.railway.app",
+  baseURL: API_BASE_URL,
   withCredentials: true,
 });
 
