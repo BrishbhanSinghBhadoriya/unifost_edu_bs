@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5001/api",
+  baseURL: "https://mern-backend-production-a933.up.railway.app",
   withCredentials: true,
 });
 

@@ -39,7 +39,7 @@ const EnquiryForm = () => {
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://localhost:5001/api/enquiry", formData);
+      const res = await axios.post("https://mern-backend-production-a933.up.railway.app/enquiry", formData);
       console.log("✅ Enquiry Submitted:", res.data);
       setSubmitted(true);
       setFormData({
