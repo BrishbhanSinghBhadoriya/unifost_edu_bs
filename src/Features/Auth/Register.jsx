@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import API from "../../axios";
+import { authAPI } from "../../axios";
 import { useNavigate, Link } from "react-router-dom";
 import {
   FaUserGraduate,
@@ -32,7 +32,7 @@ const Register = () => {
     }
 
     try {
-      await API.post("/register", {
+      await authAPI.register({
         name,
         email,
         phone,
@@ -40,6 +40,7 @@ const Register = () => {
         gender,
         course,
         password,
+        university: "", // Adding empty university field as it's required according to API docs
       });
       navigate("/");
     } catch (err) {

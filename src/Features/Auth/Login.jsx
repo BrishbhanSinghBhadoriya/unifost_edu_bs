@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import API from "../../axios";
+import API, { authAPI } from "../../axios";
 import { useNavigate, Link } from "react-router-dom";
 import { FaUserGraduate, FaBookOpen, FaLaptopCode, FaUniversity, FaEnvelope, FaLock } from "react-icons/fa";
 
@@ -14,7 +14,7 @@ const Login = () => {
     setError("");
 
     try {
-      await API.post("/login", { email, password }); // updated to use /login relative to baseURL
+      await authAPI.login({ email, password }); // Using authAPI login method
       navigate("/");
     } catch (error) {
       setError(error.response?.data?.message || "Login failed");

@@ -5,8 +5,13 @@ const API = axios.create({
   withCredentials: true,
 });
 
-export const authAPI = { /* ... */ };
+export const authAPI = {
+  register: (data) => API.post("/api/auth/register", data),
+  login: (data) => API.post("/api/auth/login", data),
+  logout: () => API.post("/api/auth/logout")
+};
+
 export const demoAPI = {
-  bookDemo: (data) => API.post("/demo-requests", data),
+  bookDemo: (data) => API.post("/api/enquiry/enquiry", data),
 };
 export default API;
