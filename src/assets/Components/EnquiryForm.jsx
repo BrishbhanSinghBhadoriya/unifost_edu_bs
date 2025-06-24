@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { demoAPI } from "../../../axios";
+import { demoAPI } from "../../axios";
 import { useLocation } from "react-router-dom";
 
 const EnquiryForm = () => {
