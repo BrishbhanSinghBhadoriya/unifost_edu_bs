@@ -60,7 +60,7 @@ const EnquiryForm = () => {
     <section className="bg-gray-100 py-14 px-4">
       <div className="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
         <h2 className="text-3xl font-bold text-blue-800 mb-6 text-center">
-          Student Enquiry Form
+          Student Form
         </h2>
 
         {submitted ? (

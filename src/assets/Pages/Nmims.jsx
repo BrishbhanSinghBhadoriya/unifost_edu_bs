@@ -1,8 +1,9 @@
-import React from 'react';
+// File: src/pages/universities/Nmims.jsx
+import  React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 import { FaCheckCircle, FaFileAlt, FaGraduationCap } from 'react-icons/fa';
 
-// Reusable Enquire Button
 const EnquireButton = ({ course }) => {
   const navigate = useNavigate();
   const university = "NMIMS";
@@ -14,7 +15,7 @@ const EnquireButton = ({ course }) => {
   return (
     <button
       onClick={handleClick}
-      className="bg-gradient-to-r from-blue-600 to-sky-400 text-white px-4 py-2 rounded-full hover:from-blue-700 hover:to-sky-500 transition text-sm"
+      className="px-6 py-2 mt-2 sm:mt-0 rounded-lg text-white bg-gradient-to-r from-blue-600 via-sky-500 to-blue-400 hover:from-blue-700 hover:to-sky-600 transition-all duration-300 text-sm font-[Inter]"
     >
       Enquire Now
     </button>
@@ -32,75 +33,69 @@ const Nmims = () => {
 
   return (
     <>
-      {/* Banner */}
-      <section className="relative w-full h-[70vh]">
-        <img src="/nmims.png" alt="NMIMS University" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-blue-900 bg-opacity-50 flex items-center justify-center">
-          <h1 className="text-white text-4xl md:text-5xl font-bold text-center">
-            Welcome to NMIMS Global Online
-          </h1>
-        </div>
-      </section>
+      <Helmet>
+        <title>NMIMS Online - Courses, Fees & Admissions</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+      </Helmet>
 
-      {/* Courses Offered */}
-      <section className="py-16 bg-gray-100 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-800 text-center mb-12">📚 Courses Offered</h2>
-
-          {/* UG Programs */}
-          <h3 className="text-2xl font-semibold text-blue-700 mb-6">Undergraduate Programs</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            {[
-              "Bachelor of Business Administration (BBA)",
-              "Bachelor of Commerce (B.Com)",
-              "Bachelor of Arts (BA) in Liberal Studies",
-            ].map((course, index) => (
-              <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition flex flex-col items-center">
-                <FaGraduationCap className="text-blue-800 text-4xl mb-4" />
-                <p className="text-center text-gray-700 font-semibold mb-4">{course}</p>
-                <EnquireButton course={course} />
-              </div>
-            ))}
+      <section className="py-16 bg-white px-6 font-[Inter]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
+          <div className="md:w-1/2">
+            <h1 className="text-4xl md:text-5xl font-bold text-blue-800 mb-4 font-[Poppins]">
+              Welcome to Narsee Monjee Institute of Management Studies(NMIMS) Online
+            </h1> <br />
+            <p className="text-gray-700 text-lg">
+              NMIMS Global is a premier education institute in India offering a wide range of online programs. With a Legacy of excellence, NMIMS is a recognised name in the field of education with UGC-entitled and NAAC A+ accredited programs. <br />
+              It provide flexibe learning options, vibrant online community, and personalized mentorship to help you achieve your academic and career goals.
+            </p>
           </div>
-
-          {/* PG Programs */}
-          <h3 className="text-2xl font-semibold text-blue-700 mb-6">Postgraduate Programs</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              "MBA in Business Management",
-              "MBA in Marketing",
-              "MBA in Finance",
-              "MBA in HRM",
-              "MBA in Operations",
-              "M.Sc. in Applied Finance",
-            ].map((course, index) => (
-              <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition flex flex-col items-center">
-                <FaGraduationCap className="text-blue-800 text-4xl mb-4" />
-                <p className="text-center text-gray-700 font-semibold mb-4">{course}</p>
-                <EnquireButton course={course} />
-              </div>
-            ))}
+          <div className="md:w-1/2">
+            <img
+              src="/nmims.png"
+              alt="NMIMS University"
+              className="w-full rounded-xl shadow-lg"
+            />
           </div>
         </div>
       </section>
 
-      {/* Why Choose NMIMS */}
-      <section className="py-16 bg-gray-50 px-6">
+      <section className="py-16 bg-white-100 px-6 font-[Inter]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-800 text-center mb-10">
-            Why Choose NMIMS Global?
-          </h2>
+          <h2 className="text-4xl font-bold text-blue-800 text-center mb-12 font-[Poppins]">📚 Courses Offered</h2>
+
+          <h3 className="text-2xl font-semibold text-blue-700 mb-6 font-[Poppins]">Undergraduate Programs</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {["Bachelor of Business Administration (BBA)", "Bachelor of Commerce (B.Com)", "Bachelor of Arts (Liberal Studies)"].map((course, index) => (
+              <div key={index} className="flex items-start gap-4 bg-white border-l-4 border-blue-600 shadow hover:shadow-md transition-all rounded-lg p-4">
+                <FaGraduationCap className="text-blue-700 text-xl mt-1" />
+                <div>
+                  <p className="font-medium text-gray-800">{course}</p>
+                  <EnquireButton course={course} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="text-2xl font-semibold text-blue-700 mb-6 font-[Poppins]">Postgraduate Programs</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {["MBA in Business Management", "MBA in Marketing", "MBA in Finance", "MBA in HRM", "MBA in Operations", "M.Sc. in Applied Finance"].map((course, index) => (
+              <div key={index} className="flex items-start gap-4 bg-white border-l-4 border-blue-600 shadow hover:shadow-md transition-all rounded-lg p-4">
+                <FaGraduationCap className="text-blue-700 text-xl mt-1" />
+                <div>
+                  <p className="font-medium text-gray-800">{course}</p>
+                  <EnquireButton course={course} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-white-50 px-6 font-[Inter]">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold text-blue-800 text-center mb-10 font-[Poppins]">Why Choose NMIMS Global?</h2>
           <div className="grid md:grid-cols-2 gap-8 text-gray-700">
-            {[
-              "UGC-Entitled top-ranked university.",
-              "Over 1.25 lakh enrolled students globally.",
-              "AICTE approved MBA programs.",
-              "Interactive learning through online platforms.",
-              "Live and recorded lectures with expert faculty.",
-              "Placement assistance and career support.",
-              "Recognized by top recruiters across industries.",
-              "Alumni network spread across 600+ locations.",
-            ].map((reason, index) => (
+            {["UGC-Entitled top-ranked university.", "Over 1.25 lakh enrolled students globally.", "AICTE approved MBA programs.", "Interactive learning through online platforms.", "Live and recorded lectures with expert faculty.", "Placement assistance and career support.", "Recognized by top recruiters across industries.", "Alumni network spread across 600+ locations."].map((reason, index) => (
               <div key={index} className="flex items-start gap-4">
                 <FaCheckCircle className="text-green-500 text-xl mt-1" />
                 <p>{reason}</p>
@@ -110,17 +105,11 @@ const Nmims = () => {
         </div>
       </section>
 
-      {/* Admission Procedure */}
-      <section className="py-16 bg-white px-6">
+      <section className="py-16 bg-white px-6 font-[Inter]">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-blue-800 mb-10">Admission Procedure</h2>
+          <h2 className="text-4xl font-bold text-blue-800 mb-10 font-[Poppins]">Admission Procedure</h2>
           <div className="grid md:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-8">
-            {[
-              "Submit the application form online.",
-              "Upload academic and ID documents.",
-              "Pay program fees via secure portal.",
-              "Start learning via LMS immediately.",
-            ].map((step, index) => (
+            {["Submit the application form online.", "Upload academic and ID documents.", "Pay program fees via secure portal.", "Start learning via LMS immediately."].map((step, index) => (
               <div key={index} className="bg-blue-50 p-6 rounded-xl shadow hover:shadow-lg transition text-center">
                 <FaFileAlt className="text-blue-700 text-4xl mx-auto mb-4" />
                 <p className="text-lg font-semibold">{step}</p>
@@ -130,12 +119,9 @@ const Nmims = () => {
         </div>
       </section>
 
-      {/* Programs Table */}
-      <section className="py-16 bg-gray-100 px-4">
+      <section className="py-16 bg-white-100 px-4 font-[Inter]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-800 text-center mb-10">
-            📜 Programs, Fees & Brochures
-          </h2>
+          <h2 className="text-4xl font-bold text-blue-800 text-center mb-10 font-[Poppins]">📜 Programs, Fees & Enquiry</h2>
           <div className="overflow-x-auto">
             <table className="min-w-full text-center bg-white rounded-lg shadow">
               <thead className="bg-blue-800 text-white">

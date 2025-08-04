@@ -14,11 +14,14 @@ const Login = () => {
     setError("");
 
     try {
-      await authAPI.login({ email, password }); // Using authAPI login method
-      navigate("/");
-    } catch (error) {
-      setError(error.response?.data?.message || "Login failed");
-    }
+  const response = await authAPI.login({ email, password });
+  console.log("Login success", response.data);
+  navigate("/");
+} catch (error) {
+  console.error("Login failed", error.response?.data);
+  setError(error.response?.data?.message || "Login failed");
+}
+
   };
 
   return (

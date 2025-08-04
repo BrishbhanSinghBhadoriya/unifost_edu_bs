@@ -1,11 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaCheckCircle, FaFileAlt, FaGraduationCap } from 'react-icons/fa';
+import { Helmet } from 'react-helmet';
 
 // Reusable Enquire Button
 const EnquireButton = ({ course }) => {
   const navigate = useNavigate();
-  const university = "Sharda";
+  const university = "Sharda University";
 
   const handleClick = () => {
     navigate(`/enquiry?university=${encodeURIComponent(university)}&course=${encodeURIComponent(course)}`);
@@ -14,9 +15,9 @@ const EnquireButton = ({ course }) => {
   return (
     <button
       onClick={handleClick}
-      className="bg-gradient-to-r from-blue-600 to-sky-400 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-sky-500 transition text-sm"
+      className="px-6 py-2 mt-2 rounded-lg text-white bg-gradient-to-r from-blue-600 via-sky-500 to-blue-400 hover:from-blue-700 hover:to-sky-600 transition-all duration-300 text-sm font-[Inter]"
     >
-      Enquire
+      Enquire Now
     </button>
   );
 };
@@ -34,23 +35,44 @@ const Sharda = () => {
 
   return (
     <>
-      {/* Banner */}
-      <section className="relative w-full h-[70vh]">
-        <img src="/sharda.png" alt="Sharda University" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-blue-900 bg-opacity-50 flex items-center justify-center">
-          <h1 className="text-white text-4xl md:text-5xl font-bold text-center">
-            Welcome to Sharda University Online
-          </h1>
+      <Helmet>
+        <title>Sharda University Online Courses | Admission, Fees & Enquiry</title>
+        <meta name="description" content="Explore Sharda University's online programs. Learn about fees, eligibility, and how to apply. Enquire now!" />
+      </Helmet>
+
+      {/* Intro Section */}
+      <section className="py-16 bg-white px-6 font-[Inter]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
+          <div className="md:w-1/2">
+            <h1 className="text-4xl md:text-5xl font-bold text-blue-800 mb-4 font-[Poppins]">
+              Hi to Sharda University Online
+            </h1>
+            <p className="text-gray-700 text-lg">
+              Sharda University Online is a Learning Management System (LMS) that offers a wide range of undergraduate and postgraduate programs. With focus on quality education and success of students, Sharda University provides a flexible and innovative online learning environment. <br />
+              It has a global presence with students from over 85 countries, and is NAAC A+ accredited. The university offers dedicated placement assistance, industry tie-up and a great online community to help students achieve their academic and career golas at your door-steps.
+            </p>
+          </div>
+          <div className="md:w-1/2">
+            <img
+              src="/sharda.png"
+              alt="Sharda University"
+              className="w-full rounded-xl shadow-lg"
+            />
+          </div>
         </div>
       </section>
 
       {/* Courses Offered */}
-      <section className="py-16 bg-gray-100 px-6">
+      <section className="py-16 bg-white-100 px-6 font-[Inter]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-800 text-center mb-12">📚 Courses Offered</h2>
+          <h2 className="text-4xl font-bold text-blue-800 text-center mb-12 font-[Poppins]">
+            📚 Courses Offered
+          </h2>
 
-          {/* Undergraduate */}
-          <h3 className="text-2xl font-semibold text-blue-700 mb-6">Undergraduate Programs</h3>
+          {/* UG */}
+          <h3 className="text-2xl font-semibold text-blue-700 mb-6 font-[Poppins]">
+            Undergraduate Programs
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {[
               "Bachelor of Business Administration (BBA)",
@@ -65,8 +87,10 @@ const Sharda = () => {
             ))}
           </div>
 
-          {/* Postgraduate */}
-          <h3 className="text-2xl font-semibold text-blue-700 mb-6">Postgraduate Programs</h3>
+          {/* PG */}
+          <h3 className="text-2xl font-semibold text-blue-700 mb-6 font-[Poppins]">
+            Postgraduate Programs
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               "Master of Business Administration (MBA)",
@@ -85,9 +109,9 @@ const Sharda = () => {
       </section>
 
       {/* Why Choose */}
-      <section className="py-16 bg-gray-50 px-6">
+      <section className="py-16 bg-white-50 px-6 font-[Inter]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-800 mb-10 text-center">
+          <h2 className="text-4xl font-bold text-blue-800 mb-10 text-center font-[Poppins]">
             Why Choose Sharda University Online?
           </h2>
           <div className="grid md:grid-cols-2 gap-8 text-gray-700">
@@ -110,11 +134,13 @@ const Sharda = () => {
         </div>
       </section>
 
-      {/* Admission Procedure */}
-      <section className="py-16 bg-white px-6">
+      {/* Admission Steps */}
+      <section className="py-16 bg-white px-6 font-[Inter]">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-blue-800 mb-10">Admission Procedure</h2>
-          <div className="grid md:grid-cols-3 gap-10">
+          <h2 className="text-4xl font-bold text-blue-800 mb-10 font-[Poppins]">
+            Admission Procedure
+          </h2>
+          <div className="grid md:grid-cols-4 gap-10">
             {[
               "Register online by filling the application form.",
               "Upload required documents for eligibility verification.",
@@ -130,10 +156,12 @@ const Sharda = () => {
         </div>
       </section>
 
-      {/* Programs Table */}
-      <section className="py-16 bg-gray-100 px-4">
+      {/* Fee Table */}
+      <section className="py-16 bg-white-100 px-4 font-[Inter]">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-800 text-center mb-10">📜 Programs, Fees & Brochures</h2>
+          <h2 className="text-4xl font-bold text-blue-800 text-center mb-10 font-[Poppins]">
+            📜 Programs, Fees & Enquiry
+          </h2>
           <div className="overflow-x-auto">
             <table className="min-w-full text-center bg-white rounded-lg shadow">
               <thead className="bg-blue-800 text-white">

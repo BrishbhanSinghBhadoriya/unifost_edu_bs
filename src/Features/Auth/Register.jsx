@@ -1,86 +1,132 @@
 import React, { useState } from "react";
-import { authAPI } from "../../axios";
-import { useNavigate, Link } from "react-router-dom";
+import axios from "axios";
 import {
   FaUserGraduate,
   FaEnvelope,
-  FaLock,
-  FaUniversity,
   FaPhoneAlt,
-  FaCalendarAlt,
+  FaUniversity,
+  FaLock,
 } from "react-icons/fa";
 
 const Register = () => {
-  const navigate = useNavigate();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [dob, setDob] = useState("");
-  const [gender, setGender] = useState("");
-  const [course, setCourse] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    course: "",
+    university: "",
+    qualification: "",
+    experience: "",
+    password: "",
+    confirmPassword: "",
+  });
+
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSuccess("");
 
-    if (password !== confirmPassword) {
-      setError("Passwords do not match");
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
       return;
     }
 
     try {
-      await authAPI.register({
-        name,
-        email,
-        phone,
-        dob,
-        gender,
-        course,
-        password,
-        university: "", // Adding empty university field as it's required according to API docs
+      const response = await axios.post("http://localhost:5001/api/auth/register", {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        course: formData.course,
+        university: formData.university,
+        qualification: formData.qualification,
+        experience: formData.experience,
+        password: formData.password,
       });
-      navigate("/");
+
+      setSuccess("Registration successful!");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        course: "",
+        university: "",
+        qualification: "",
+        experience: "",
+        password: "",
+        confirmPassword: "",
+      });
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed");
+     console.error("❌ Registration error:", err.response?.data || err.message);
+  setError(err.response?.data?.message || "Registration failed.");
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col justify-center items-center px-4">
-      <div className="flex space-x-4 text-blue-400 text-4xl mb-6">
-        <FaUserGraduate />
-        <FaUniversity />
-      </div>
-
-      <div className="w-full max-w-lg bg-white rounded-xl shadow-lg p-8">
-        <h2 className="text-3xl font-bold text-center text-blue-700 mb-6">
-          Create Your Account 🎓
-        </h2>
-
+    <div className="min-h-screen flex items-center justify-center bg-red-50 p-6 ">
+      
+      <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
+        <h2 className="text-2xl font-bold text-center mb-6 text-blue-600">Register</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <InputField icon={<FaUserGraduate />} type="text" value={name} onChange={setName} placeholder="Full Name" />
-          <InputField icon={<FaEnvelope />} type="email" value={email} onChange={setEmail} placeholder="Email Address" />
-          <InputField icon={<FaPhoneAlt />} type="tel" value={phone} onChange={setPhone} placeholder="Phone Number" />
-          <InputField icon={<FaCalendarAlt />} type="date" value={dob} onChange={setDob} />
 
-          <div className="flex items-center space-x-3 border px-4 py-2 rounded-md">
-            <span className="text-gray-400">Gender</span>
-            <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full outline-none" required>
-              <option value="">Select Gender</option>
-              <option value="female">Female</option>
-              <option value="male">Male</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
+          <InputField icon={<FaUserGraduate />} name="name" value={formData.name} onChange={handleChange} placeholder="Full Name" />
+          <InputField icon={<FaEnvelope />} type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" />
+          <InputField icon={<FaPhoneAlt />} name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone Number" />
 
-          <InputField icon={<FaUniversity />} type="text" value={course} onChange={setCourse} placeholder="Interested Course" />
-          <InputField icon={<FaLock />} type="password" value={password} onChange={setPassword} placeholder="Password" />
-          <InputField icon={<FaLock />} type="password" value={confirmPassword} onChange={setConfirmPassword} placeholder="Confirm Password" />
+          {/* Course Dropdown */}
+          <DropdownField
+            icon={<FaUniversity />}
+            name="course"
+            value={formData.course}
+            onChange={handleChange}
+            options={[
+              "MBA Online",
+              "BBA Online",
+              "BCA Online",
+              "MCA Online",
+              "BA Online",
+              "M.Com Online",
+            ]}
+            label="Select Course *"
+          />
+
+          {/* University Dropdown */}
+          <DropdownField
+            icon={<FaUniversity />}
+            name="university"
+            value={formData.university}
+            onChange={handleChange}
+            options={[
+              "Amity University",
+              "Manipal University",
+              "Lovely Professional University",
+              "Dr. DY Patil University",
+              "Sharda University",
+              "UPES",
+              "Vivekananda Global University",
+              "NMIMS",
+              "Jain University",
+            ]}
+            label="Select University *"
+          />
+
+          <InputField icon={<FaUniversity />} name="qualification" value={formData.qualification} onChange={handleChange} placeholder="Last Qualification" />
+          <InputField icon={<FaUniversity />} name="experience" value={formData.experience} onChange={handleChange} placeholder="Experience in Years" />
+          <InputField icon={<FaLock />} type="password" name="password" value={formData.password} onChange={handleChange} placeholder="Password" />
+          <InputField icon={<FaLock />} type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} placeholder="Confirm Password" />
 
           {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+          {success && <p className="text-green-500 text-sm text-center">{success}</p>}
 
           <button
             type="submit"
@@ -89,27 +135,39 @@ const Register = () => {
             Register
           </button>
         </form>
-
-        <p className="text-center text-gray-600 text-sm mt-6">
-          Already have an account?{" "}
-          <Link to="/login" className="text-blue-600 hover:underline font-bold">Login Here</Link>
-        </p>
       </div>
     </div>
   );
 };
 
-const InputField = ({ icon, type, value, onChange, placeholder }) => (
+// Custom Input Field Component
+const InputField = ({ icon, ...props }) => (
   <div className="flex items-center space-x-3 border px-4 py-2 rounded-md">
     <span className="text-gray-400">{icon}</span>
     <input
-      type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full outline-none"
+      {...props}
+      className="w-full border-none focus:outline-none bg-transparent"
       required
     />
+  </div>
+);
+
+// Custom Dropdown Field Component
+const DropdownField = ({ icon, name, value, onChange, options, label }) => (
+  <div className="flex items-center space-x-3 border px-4 py-2 rounded-md">
+    <span className="text-gray-400">{icon}</span>
+    <select
+      name={name}
+      value={value}
+      onChange={onChange}
+      className="w-full border-none focus:outline-none bg-transparent"
+      required
+    >
+      <option value="">{label}</option>
+      {options.map((option, idx) => (
+        <option key={idx} value={option}>{option}</option>
+      ))}
+    </select>
   </div>
 );
 

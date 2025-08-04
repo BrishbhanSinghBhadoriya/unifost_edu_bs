@@ -19,7 +19,7 @@ const colleges = [
     nirf: 22,
     naac: "A++",
     rating: 4.8,
-    location: "Manipal, Karnataka",
+    location: "Jaipur, Rajasthan",
     page: "/Manipal",
   },
   {
@@ -60,7 +60,7 @@ const colleges = [
   },
   {
     name: "DY Patil University Online",
-    logo: "/dypatil.png",
+    logo: "/dypatillogo.png",
     nirf: 81,
     naac: "A",
     rating: 4.3,
