@@ -1,11 +1,19 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
+import {
+  FaBookOpen,
+  FaUserTie,
+  FaRobot,
+  FaBriefcase,
+  FaBook,
+  FaUniversity,
+  FaUserFriends,
+  FaClipboardCheck,
+} from "react-icons/fa";
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaFileAlt, FaGraduationCap } from 'react-icons/fa';
-import { useEffect } from 'react';
 
-const EnquireButton = ({ course }) => {
+const EnquireCard = ({ course, duration, eligibility, fees, specialization, image }) => {
   const navigate = useNavigate();
   const university = "Amity University";
 
@@ -14,18 +22,99 @@ const EnquireButton = ({ course }) => {
   };
 
   return (
-    <button
-      onClick={handleClick}
-      className="px-6 py-2 mt-2 sm:mt-0 rounded-lg text-white bg-gradient-to-r from-blue-600 via-sky-500 to-blue-400 hover:from-blue-700 hover:to-sky-600 transition-all duration-300 font-[Inter] text-sm"
-    >
-      Enquire Now
-    </button>
+    <div className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col hover:shadow-xl transition duration-300">
+      <img src={image} alt={course} className="h-40 w-full object-cover sm:h-48" />
+      <div className="p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 className="text-lg font-semibold text-gray-800 mb-2">{course}</h3>
+          <p className="text-sm text-gray-600 mb-1"><strong>Duration:</strong> {duration}</p>
+          <p className="text-sm text-gray-600"><strong>Eligibility:</strong> {eligibility}</p>
+          {fees && <p className="text-sm text-gray-600"><strong>Fees:</strong> {fees}</p>}
+          {specialization && <p className="text-sm text-gray-600"><strong>Specialization:</strong> {specialization}</p>}
+        </div>
+        <div className="mt-4">
+          <button
+            onClick={handleClick}
+            className="bg-gradient-to-r from-green-500 to-blue-500 text-white px-4 py-2 rounded-full text-center block font-semibold hover:opacity-90 transition w-full"
+          >
+            Enquire Now
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 
 const Amity = () => {
-  const navigate = useNavigate();
-  const university = "Amity University";
+  const ugCourses = [
+    {
+      course: "Bachelor of Business Administration (BBA)",
+      duration: "3 Years",
+      eligibility: "10+2 Pass",
+      fees: "32,500/Semester",
+      specialization: "BBA",
+      image: "/bba.jpeg",
+    },
+    {
+      course: "Bachelor of Computer Applications (BCA)",
+      duration: "3 Years",
+      eligibility: "10+2 Pass",
+      fees: "35,000/Semester",
+      specialization: "IT and Systems",
+      image: "/bca.jpeg",
+    },
+    {
+      course: "Bachelor of Commerce (B.Com)",
+      duration: "3 Years",
+      eligibility: "10+2 Pass",
+      fees: "30,000/Semester",
+      specialization: "General",
+      image: "/bcom.jpeg",
+    },
+    {
+      course: "Bachelor of Arts (BA)",
+      duration: "3 Years",
+      eligibility: "10+2 Pass",
+      fees: "28,000/Semester",
+      specialization: "English, Economics",
+      image: "/ba.jpeg",
+    },
+  ];
+
+  const pgCourses = [
+    {
+      course: "Master of Business Administration (MBA)",
+      duration: "2 Years",
+      eligibility: "Graduation",
+      fees: "50,000/Semester",
+      specialization: "Marketing, Finance, HR, Analytics",
+      image: "/mba.jpeg",
+    },
+    {
+      course: "Master of Computer Applications (MCA)",
+      duration: "2 Years",
+      eligibility: "Graduation in BCA/B.Sc(IT)",
+      fees: "45,000/Semester",
+      specialization: "Software Engineering, Data Science",
+      image: "/mca1.jpeg",
+    },
+    {
+      course: "Master of Commerce (M.Com)",
+      duration: "2 Years",
+      eligibility: "Graduation in Commerce",
+      fees: "40,000/Semester",
+      specialization: "Finance, Accounting",
+      image: "/m.com.jpeg",
+    },
+    {
+      course: "Master of Arts (MA)",
+      duration: "2 Years",
+      eligibility: "Graduation",
+      fees: "38,000/Semester",
+      specialization: "English, Sociology",
+      image: "/ma1.jpeg",
+    },
+  ];
 
   return (
     <>
@@ -33,14 +122,15 @@ const Amity = () => {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
       </Helmet>
 
+      {/* Hero Section */}
       <section className="bg-white-100 py-16 px-6 font-[Inter]">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl md:text-5xl font-bold text-blue-900 mb-4 leading-snug font-[Poppins]">
-             Build a great career with Amity University Online
+              Build a great career with Amity University Online
             </h1>
             <p className="text-gray-700 text-lg">
-              Amity University online offers student a globally recognised degree programs as well as certification courses to enhance and boost up the career for future aspect.<br />
+             Amity University online offers student a globally recognised degree programs as well as certification courses to enhance and boost up the career for future aspect.<br />
               It is India's first university recognised by UGC for providing online degree programs by expert facility.<br />
               It is mainly designed for working profressionals and students who want to persue a good degree but dur to some factors they couldn't complete the degree, Amity University has provided a great opportunity for them to complete their dream life and achieve whatever they want.
             </p>
@@ -57,147 +147,112 @@ const Amity = () => {
         </div>
       </section>
 
-     {/* Courses Section */}
-<section className="py-16 bg-white px-6 font-[Inter]">
-  <div className="max-w-7xl mx-auto">
-    <h2 className="text-4xl font-bold text-blue-900 text-center mb-12 font-[Poppins]">📚 Courses Offered</h2>
-
-    {/* Undergraduate */}
-    <h3 className="text-2xl font-semibold text-blue-700 mb-6 font-[Poppins]">Undergraduate Programs</h3>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-      {[
-        "Bachelor of Business Administration (BBA)",
-        "Bachelor of Computer Applications (BCA)",
-        "Bachelor of Arts (BA)",
-        "BBA + MBA (Integrated)",
-        "BCA + MCA (Integrated)",
-        "B.Com + MBA (Integrated)",
-      ].map((course, index) => (
-        <div
-          key={index}
-          className="flex items-start gap-4 bg-white border-l-4 border-blue-600 shadow-sm hover:shadow-md transition-all rounded-lg p-4"
-        >
-          <FaGraduationCap className="text-blue-700 text-xl mt-1" />
-          <div className="flex flex-col">
-            <p className="text-sm sm:text-base font-medium text-gray-800">{course}</p>
-            <EnquireButton course={course} />
+      {/* UG & PG Course Cards */}
+      {[{ title: "Undergraduate Courses", list: ugCourses }, { title: "Postgraduate Courses", list: pgCourses }].map((section, idx) => (
+        <section key={idx} className="py-12 bg-white px-6 font-[Inter]">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-2xl font-bold text-[#003b59] mb-6 font-[Poppins]">{section.title}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              {section.list.map((item, index) => <EnquireCard key={index} {...item} />)}
+            </div>
           </div>
-        </div>
+        </section>
       ))}
-    </div>
 
-    {/* Postgraduate */}
-    <h3 className="text-2xl font-semibold text-blue-700 mb-6 font-[Poppins]">Postgraduate Programs</h3>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {[
-        "Master of Business Administration (MBA)",
-        "Master of Computer Applications (MCA)",
-        "Master of Arts (Various Disciplines)",
-        "Master of Commerce (M.Com)",
-      ].map((course, index) => (
-        <div
-          key={index}
-          className="flex items-start gap-4 bg-white border-l-4 border-blue-600 shadow-sm hover:shadow-md transition-all rounded-lg p-4"
-        >
-          <FaGraduationCap className="text-blue-700 text-xl mt-1" />
-          <div className="flex flex-col">
-            <p className="text-sm sm:text-base font-medium text-gray-800">{course}</p>
-            <EnquireButton course={course} />
-          </div>
+      {/* Why Choose Jain */}
+      <section className="py-12 px-4 bg-white">
+        <div className="max-w-7xl mx-auto text-center mb-10">
+          <h2 className="text-3xl font-bold text-gray-900">Why Choose Amity Online?</h2>
+          <hr className="mt-4 border-gray-300 w-24 mx-auto" />
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto">
+          {[{
+            icon: <FaBookOpen />, title: "Diverse learning mediums", text: "E-books, printed & audio books, videos to suit all styles."
+          }, {
+            icon: <FaUserTie />, title: "Dedicated Academic Advisor", text: "Experts to guide every step of your career."
+          }, {
+            icon: <FaRobot />, title: "AI-Professor AMI", text: "Powered by ChatGPT-4 for better learning."
+          }, {
+            icon: <FaBriefcase />, title: "Career Services", text: "Workshops, internships, resume support."
+          }, {
+            icon: <FaBook />, title: "Doorstep delivery", text: "Only online university delivering physical books."
+          }, {
+            icon: <FaUniversity />, title: "Metaverse Campus", text: "Explore campus in metaverse."
+          }, {
+            icon: <FaUserFriends />, title: "Offline Experiences", text: "On-campus orientation and peer bonding."
+          }, {
+            icon: <FaClipboardCheck />, title: "Placement Opportunities", text: "Resume prep and interview assistance."
+          }].map((item, i) => (
+            <div key={i} className="flex flex-col items-start text-left">
+              <div className="text-blue-600 text-3xl mb-4">{item.icon}</div>
+              <h4 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h4>
+              <p className="text-gray-600 text-sm">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <section className="py-16 bg-white-50 px-6 font-[Inter]">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-900 mb-10 text-center font-[Poppins]">
-            Why Choose Amity University Online?
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8 text-gray-700">
-            {[
-              "Top International Faculty – Global learning exposure.",
-              "AI-Professor AMI powered by Chat-GPT 4 for 24/7 doubt solving.",
-              "Diverse Learning Mediums – Video lectures, audiobooks, e-books, and more.",
-              "Industry-Aligned Curriculum with HCL Tech and TCS ion.",
-              "Live Faculty Sessions & 1:1 Industry Mentorship.",
-              "Career Services & Placement Assistance – 500+ Hiring Partners.",
-              "Remote Proctored Exams & Live Campus Orientation.",
-              "Dedicated Academic Advisor to support academic growth.",
-            ].map((reason, index) => (
-              <div key={index} className="flex items-start gap-4">
-                <FaCheckCircle className="text-green-500 text-xl mt-1" />
-                <p>{reason}</p>
+      {/* Accreditation */}
+      <section className="py-10 bg-white">
+        <h2 className="text-2xl font-semibold text-center text-gray-800 mb-6">Recognized & Accredited By</h2>
+        <div className="flex flex-wrap justify-center items-center gap-20 px-4">
+          <img src="/ugc.png" alt="UGC" className="h-16 object-contain" />
+          <img src="/aicte.png" alt="AICTE" className="h-16 object-contain" />
+          <img src="/naac.png" alt="NAAC" className="h-16 object-contain" />
+        </div>
+      </section>
+
+      {/* Admission Process */}
+      <section className="bg-gray-100 py-10 px-4">
+        <div className="max-w-7xl mx-auto bg-white shadow-md rounded-md p-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-center text-blue-900 mb-8">Admission Process</h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center relative">
+            {["Fill registration form", "Enter details & pay fees", "Upload documents", "Submit form"].map((desc, index) => (
+              <div key={index} className="relative flex flex-col items-center">
+                {index !== 0 && <div className="absolute -left-1/2 top-5 w-full h-0.5 bg-blue-900 z-0"></div>}
+                <div className="z-10 w-6 h-6 rounded-full border-4 border-blue-900 bg-white flex items-center justify-center">
+                  <div className="w-2.5 h-2.5 bg-blue-900 rounded-full"></div>
+                </div>
+                <h4 className="mt-4 font-semibold text-lg">Step {index + 1}</h4>
+                <p className="mt-2 text-sm text-gray-700">{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-white px-6 font-[Inter]">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-blue-900 mb-10 font-[Poppins]">Admission Procedure</h2>
-          <div className="grid md:grid-cols-3 gap-10">
-            {[
-              "Submit Application Online.",
-              "Upload Required Documents (Certificates, ID Proof).",
-              "Pay the Application & Course Fee.",
-              "Get Verified and Start Your Journey with Amity Online!",
-            ].map((step, index) => (
-              <div key={index} className="bg-blue-50 p-8 rounded-xl shadow hover:shadow-lg transition text-center">
-                <FaFileAlt className="text-blue-700 text-4xl mx-auto mb-4" />
-                <p className="text-lg font-semibold">{step}</p>
-              </div>
-            ))}
+      {/* Certificate + Benefits */}
+      <section className="bg-[#003366] py-12 px-4">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
+          <div className="flex-1">
+            <img src="/amicri.jpeg" alt="Amity University Certificate" className="w-full max-w-md mx-auto rounded shadow-lg" />
+          </div>
+          <div className="flex-1 text-white">
+            <h2 className="text-3xl md:text-4xl font-semibold mb-4">Online Degree from Amity Online University</h2>
+            <p className="mb-6 text-lg">Amity Online offers daily live classes, career assistance, and hands-on LMS learning with Ivy League tie-ups.</p>
+            <h3 className="text-xl font-semibold mb-2">Benefits of Amity Online</h3>
+            <ul className="list-disc list-inside space-y-2">
+              <li>Daily LIVE Classes by International Faculty</li>
+              <li>Career Assistance & Virtual Job Fairs</li>
+              <li>International Collaboration with Ivy League</li>
+              <li>Immersive Learning via World-Class LMS</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-white-100 px-4 font-[Inter]">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-900 text-center mb-10 font-[Poppins]">📜 Programs, Fee Structure & Enquiry</h2>
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-center bg-white rounded-lg shadow">
-              <thead className="bg-blue-800 text-white">
-                <tr>
-                  <th className="py-3 px-6">Program</th>
-                  <th className="py-3 px-6">Duration</th>
-                  <th className="py-3 px-6">EMI (24 Months)</th>
-                  <th className="py-3 px-6">Total Fee</th>
-                  <th className="py-3 px-6">Action</th>
-                </tr>
-              </thead>
-              <tbody className="text-gray-700">
-                {[
-                  { course: "BBA", duration: "24 Months", emi: "₹6,875", fee: "₹1,65,000" },
-                  { course: "MBA", duration: "24 Months", emi: "₹8,292", fee: "₹1,99,000" },
-                  { course: "BCA", duration: "24 Months", emi: "₹6,250", fee: "₹1,50,000" },
-                  { course: "MCA", duration: "24 Months", emi: "₹7,083", fee: "₹1,70,000" },
-                  { course: "BBA + MBA", duration: "4.5 Years", emi: "₹14,408", fee: "₹3,45,800" },
-                  { course: "BCA + MCA", duration: "4.5 Years", emi: "₹12,666", fee: "₹3,04,000" },
-                  { course: "B.Com + MBA", duration: "4.5 Years", emi: "₹11,795", fee: "₹2,83,100" },
-                ].map((item, idx) => (
-                  <tr key={idx} className="border-b hover:bg-gray-100 transition">
-                    <td className="py-4 px-6 font-semibold">{item.course}</td>
-                    <td className="py-4 px-6">{item.duration}</td>
-                    <td className="py-4 px-6">{item.emi}</td>
-                    <td className="py-4 px-6">{item.fee}</td>
-                    <td className="py-4 px-6">
-                      <button
-                        onClick={() =>
-                          navigate(`/enquiry?university=${encodeURIComponent(university)}&course=${encodeURIComponent(item.course)}`)
-                        }
-                        className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition text-sm font-[Inter]"
-                      >
-                        Enquire
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      {/* Companies */}
+      <section className="py-12 bg-gray-100">
+        <div className="max-w-6xl mx-auto px-4 text-center mb-10">
+          <h2 className="text-3xl font-bold text-gray-800">Our learners work at</h2>
+          <p className="text-xl text-gray-600">Top hiring partners at Amity Online</p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+          {["/company.png", "/company1.png", "/company9.jpg", "/com10.png", "/companany4.png", "/company6.png", "/companany5.png", "/adove.png", "/samsung.png"].map((src, i) => (
+            <div key={i} className="bg-white shadow-md rounded-lg p-4 flex items-center justify-center hover:scale-105 transition-transform">
+              <img src={src} alt="Company" className="h-12 object-contain" />
+            </div>
+          ))}
         </div>
       </section>
     </>

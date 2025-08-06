@@ -157,7 +157,7 @@ const Landing = () => {
         <title>UniFost | Online Degree Guidance</title>
       </Helmet>
       {/* Hero Section */}
-      <div className="relative h-[70vh] overflow-hidden">
+      <div className="relative h-[85vh] overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center animate-zoomSlow" style={{ backgroundImage: "url('/banner3.jpg')" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-transparent" />
         <div className="relative z-10 flex flex-col items-center justify-center text-white h-full px-4 text-center">

@@ -1,4 +1,5 @@
-import React from "react";
+import { useEffect } from "react";
+
 import { Helmet } from "react-helmet";
 import {
   FaLaptopCode,
@@ -7,6 +8,11 @@ import {
 } from "react-icons/fa";
 
 const Services = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+
   return (
     <>
       <Helmet>

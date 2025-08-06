@@ -1,8 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
-import { motion } from 'framer-motion';
-import { FaCheckCircle, FaFileAlt, FaGraduationCap } from 'react-icons/fa';
+
+
 
 const EnquireButton = ({ course }) => {
   const navigate = useNavigate();
